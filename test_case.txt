@@ -1,0 +1,86 @@
+========================================
+TEST CASE 1: DRIVER ASSIGN ORDER
+========================================
+
+Request:
+POST /api/v1/orders/assign
+
+Header:
+X-Role-Identity: DRIVER
+
+Expected Status:
+403 Forbidden
+
+Expected Response:
+{
+    "status": "Rejected",
+    "reason": "Unauthorized action for this role"
+}
+
+
+========================================
+TEST CASE 2: DISPATCHER ASSIGN ORDER
+========================================
+
+Request:
+POST /api/v1/orders/assign
+
+Header:
+X-Role-Identity: DISPATCHER
+
+Expected Status:
+200 OK
+
+Expected Response:
+{
+    "message": "Order assigned successfully"
+}
+
+
+========================================
+TEST CASE 3: DRIVER UPDATE ORDER STATUS
+========================================
+
+Request:
+PATCH /api/v1/orders/status
+
+Header:
+X-Role-Identity: DRIVER
+
+Expected Status:
+200 OK
+
+
+========================================
+TEST CASE 4: CUSTOMER SUPPORT UPDATE STATUS
+========================================
+
+Request:
+PATCH /api/v1/orders/status
+
+Header:
+X-Role-Identity: CUSTOMER_SUPPORT
+
+Expected Status:
+403 Forbidden
+
+
+========================================
+TEST CASE 5: INVALID CORS ORIGIN
+========================================
+
+Request Header:
+
+Origin: https://evil-competitor.com
+
+
+Expected Result:
+
+The server must not return:
+
+Access-Control-Allow-Origin:
+https://evil-competitor.com
+
+
+Therefore, the browser will not allow
+the malicious website to read the API response.
